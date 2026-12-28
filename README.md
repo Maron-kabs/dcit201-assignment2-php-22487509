@@ -175,3 +175,45 @@ Fatal error: Cannot override final method Product::getSku() in FoodItem.php on l
 ## AI use
 
 I ran the programs myself to get the outputs above and used AI to check for mistakes which i corrected before pushing.
+
+## Question 4: Abstraction
+
+Run this one from inside its folder, because it saves files to `output/`.
+
+```
+CSV:
+ID,Name,Lab 1,Lab 2
+10234567,Selorm Agbeko,78,85
+10345678,Naa Lartey,64,71.5
+10456789,Daniel Tetteh,90,88
+Records: 3 | Generated on 2026-12-28
+
+Markdown:
+# DCIT 201 Lab Scores
+
+| ID | Name | Lab 1 | Lab 2 |
+| --- | --- | --- | --- |
+| 10234567 | Selorm Agbeko | 78 | 85 |
+| 10345678 | Naa Lartey | 64 | 71.5 |
+| 10456789 | Daniel Tetteh | 90 | 88 |
+
+Records: 3 | Generated on 2026-12-28
+
+Saved: output/lab-scores.csv
+Saved: output/lab-scores.md
+Empty report: There are no rows to export
+Abstract class: Cannot instantiate abstract class ReportExporter
+```
+
+`export()` is `final` because the order is the same for every report: header, rows, footer. No exporter should change it. `formatHeader()` and `formatRow()` are abstract because each format writes them differently, so each exporter must provide its own.
+
+`export()` is `final` because every report follows the same steps: header, rows, then footer. I don't want an exporter to change that order. `formatHeader()` and `formatRow()` are abstract because CSV and Markdown write them differently, so each one has to do its own.
+
+The interface is like a promise: anything `Exportable` can be exported and saved. The abstract class holds the code both exporters share. The trait is just a small extra, the "Generated on" line, that any class could use.
+
+
+- **Abstract class (`ReportExporter`):** holds the code and data that all the exporters share.
+- **Trait (`Timestampable`):** a small piece of code that any class can reuse, even one that is not an exporter.
+
+# AI use
+ I used AI to check and recheck my code to make sure therre are no errors
